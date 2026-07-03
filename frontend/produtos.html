@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produtos - EduAI</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+    margin:0;
+}
+
+.container{
+    width:900px;
+    margin:auto;
+    padding:30px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:8px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:15px;
+    border-bottom:1px solid #333;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📦 Cadastro de Produtos</h1>
+
+<div class="card">
+
+<input id="nome" placeholder="Nome do Produto">
+
+<input id="descricao" placeholder="Descrição">
+
+<input id="preco" type="number" placeholder="Preço">
+
+<input id="estoque" type="number" placeholder="Estoque">
+
+<input id="categoria" placeholder="Categoria">
+
+<button onclick="salvarProduto()">
+Salvar Produto
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Produtos</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Nome</th>
+
+<th>Preço</th>
+
+<th>Estoque</th>
+
+<th>Categoria</th>
+
+</tr>
+
+</thead>
+
+<tbody id="listaProdutos">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+async function salvarProduto(){
+
+const produto={
+
+nome:document.getElementById("nome").value,
+
+descricao:document.getElementById("descricao").value,
+
+preco:Number(document.getElementById("preco").value),
+
+estoque:Number(document.getElementById("estoque").value),
+
+categoria:document.getElementById("categoria").value
+
+};
+
+await fetch("http://127.0.0.1:8000/produtos",{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+body:JSON.stringify(produto)
+
+});
+
+listarProdutos();
+
+}
+
+async function listarProdutos(){
+
+const resposta=await fetch("http://127.0.0.1:8000/produtos");
+
+const produtos=await resposta.json();
+
+const tabela=document.getElementById("listaProdutos");
+
+tabela.innerHTML="";
+
+produtos.forEach(p=>{
+
+tabela.innerHTML+=`
+
+<tr>
+
+<td>${p.nome}</td>
+
+<td>R$ ${p.preco}</td>
+
+<td>${p.estoque}</td>
+
+<td>${p.categoria}</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+listarProdutos();
+
+</script>
+
+</body>
+</html>

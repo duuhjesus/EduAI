@@ -1,0 +1,1 @@
+console.log("EduAI iniciado!");

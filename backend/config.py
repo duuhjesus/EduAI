@@ -1,0 +1,2 @@
+APP_NAME = "EduAI"
+VERSION = "1.0"
